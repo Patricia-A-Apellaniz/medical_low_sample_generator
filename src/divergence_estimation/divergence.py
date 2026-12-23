@@ -124,12 +124,12 @@ class Divergence(ABC):
             # Check if file exists
             if os.path.isfile(pre_path):
                 print('Loading pretrained model for the discriminator from cfg')
-                self._model.load_state_dict(torch.load(pre_path))
+                self._model.load_state_dict(torch.load(pre_path, weights_only=True))
         elif cfg is not None:
             if cfg.use_pretrained:
                 print('Using pretrained model for the discriminator')
                 pre_path = get_pretrained(cfg, results_path)
-                self._model.load_state_dict(torch.load(pre_path))
+                self._model.load_state_dict(torch.load(pre_path, weights_only=True))
 
         if len(p_samples) != len(q_samples):
             raise ValueError('p_samples and q_samples must have the same length')
@@ -389,3 +389,4 @@ class JS(Divergence):
         plt.show()
 
         return estimate
+

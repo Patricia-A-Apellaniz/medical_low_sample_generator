@@ -118,7 +118,7 @@ def case_run(case_name, datasets, gen_methods, args, gen=True, utility_validatio
                 args_gen['n_seeds'] = 1  # Generate a single seed for the DRS pretraining
                 train_gen_model(args_gen)  # DRS is a "standard" pretrain
             elif gen and methodology and methodology_params['phase'] == 'pre_train_synth_avg':  # In this case, we just compute an average model
-                models = [torch.load(os.path.join(args['output_dir'], 'low_data', dataset, gen_method, 'seed_' + str(seed))) for seed in range(args_gen['n_seeds'])]
+                models = [torch.load(os.path.join(args['output_dir'], 'low_data', dataset, gen_method, 'seed_' + str(seed)), weights_only=True) for seed in range(args_gen['n_seeds'])]
                 new_model = deepcopy(models[0])
                 for key in new_model.keys():
                     avg_val = sum([m[key] for m in models]) / args_gen['n_seeds']
@@ -294,3 +294,4 @@ if __name__ == '__main__':
         for i in range(len(ucases)):
             for case in ['pretrain', 'drs', 'avg']:
                 print(f"{ucases[i]}/{case}: {np.mean(per_dataset_metrics[i][case])}")
+
