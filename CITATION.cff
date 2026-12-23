@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated publication."
+title: "Synthetic Data for Cancer Research"
+type: software
+authors:
+  - family-names: "Apellániz"
+    given-names: "Patricia A."
+repository-code: https://github.com/Patricia-A-Apellaniz/medical_low_sample_generator
+license: MIT
+preferred-citation:
+  type: article
+  title: "Advancing Cancer Research With Synthetic Data Generation in Low-Data Scenarios"
+  authors:
+    - family-names: "Apellániz"
+      given-names: "Patricia A."
+    - family-names: "Arroyo Galende"
+      given-names: "Borja"
+    - family-names: "Jiménez"
+      given-names: "Ana"
+    - family-names: "Parras"
+      given-names: "Juan"
+    - family-names: "Zazo"
+      given-names: "Santiago"
+  journal: "IEEE Journal of Biomedical and Health Informatics"
+  year: 2026
+  doi: 10.1109/JBHI.2025.3595371
+  volume: "30"
+  issue: "2"
+  start: 1666
+  end: 1679
